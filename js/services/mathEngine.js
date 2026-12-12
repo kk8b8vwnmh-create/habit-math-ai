@@ -1900,7 +1900,7 @@ function parseLinearExpression(rhsRaw) {
   // 未整理符号（+-, -+, ++, --）の検出
   const hasUnsimplifiedSign = /\+-|-\+|\+\+|--/.test(compact);
   // 1x, -1x, 1x/3, -1x/3 のような係数1の省略忘れ検出（11x や 1/2x は除外）
-  const hasExplicitOneCoeff = /(?:^|[+-(])1x(?:$|[+-/)])/i.test(compact);
+  const hasExplicitOneCoeff = /(?:^|[+\-(])1x(?:$|[+\-\/])/i.test(compact);
   // +0 や -0 の書き残し検出
   const hasTrailingZero = /[+-]0$/i.test(compact);
 
