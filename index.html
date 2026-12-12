@@ -126,6 +126,43 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+    <script>
+    const showDiag = (msg) => {
+      const el = document.getElementById('app-main');
+      if (!el) return;
+      const p = document.createElement('pre');
+      p.style.cssText = 'white-space:pre-wrap;word-break:break-all;color:#b91c1c;background:#fef2f2;border:1px solid #fca5a5;padding:12px;border-radius:12px;font-size:12px;margin-bottom:8px;';
+      p.textContent = msg;
+      el.appendChild(p);
+    };
+    window.addEventListener('error', (e) => showDiag('ERR: ' + (e.message || e.error) + ' ' + (e.filename || '') + ':' + (e.lineno || '')));
+    window.addEventListener('unhandledrejection', (e) => showDiag('PROMISE: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));
+    setTimeout(async () => {
+      const el = document.getElementById('app-main');
+      if (!el || el.textContent.trim()) return;
+      const files = [
+        './js/storage.js',
+        './js/services/mathEngine.js',
+        './js/services/geminiService.js',
+        './js/services/faceDetector.js',
+        './js/views/dashboard.js',
+        './js/views/faceStretch.js',
+        './js/views/mathTutor.js',
+        './js/views/settings.js',
+        './js/app.js'
+      ];
+      const out = ['【原因診断結果】'];
+      const ts = Date.now();
+      for (const f of files) {
+        try {
+          await import(f + '?d=' + ts);
+          out.push('OK: ' + f);
+        } catch (err) {
+          out.push('NG: ' + f + ' -> ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+      showDiag(out.join('\n'));
+    }, 2500);
   </script>
 </body>
 </html>
