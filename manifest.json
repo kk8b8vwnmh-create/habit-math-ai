@@ -1,0 +1,20 @@
+{
+  "name": "Habit & Math AI",
+  "short_name": "HabitMath",
+  "description": "毎日習慣（顔ストレッチ）＆中2数学・弱点克服トラッカー",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Habit &amp; Math AI Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#3730a3" />
+    </linearGradient>
+  </defs>
+
+  <!-- 角丸ベース背景（maskable対応の余白設計） -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bgGrad)" />
+
+  <!-- 数学ノート・座標グリッドカード -->
+  <rect x="84" y="96" width="300" height="320" rx="40" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.28" stroke-width="6" />
+
+  <!-- 座標軸 -->
+  <line x1="128" y1="352" x2="344" y2="352" stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round" />
+  <line x1="156" y1="144" x2="156" y2="376" stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round" />
+
+  <!-- 一次関数の上昇グラフ直線 -->
+  <path d="M132 324 L224 252 L328 164" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="224" cy="252" r="15" fill="#10b981" stroke="#ffffff" stroke-width="6" />
+  <circle cx="328" cy="164" r="15" fill="#ffffff" />
+
+  <!-- 左上のプラス・イコール数学シンボル -->
+  <g stroke="#ffffff" stroke-width="14" stroke-linecap="round">
+    <line x1="212" y1="156" x2="252" y2="156" />
+    <line x1="232" y1="136" x2="232" y2="176" />
+  </g>
+
+  <!-- 毎日習慣チェックバッジ（エメラルド） -->
+  <circle cx="372" cy="364" r="84" fill="#10b981" stroke="#ffffff" stroke-width="14" />
+  <path d="M334 364 L360 390 L414 336" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
